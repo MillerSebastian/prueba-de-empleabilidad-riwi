@@ -19,7 +19,19 @@ export default function DashboardPage() {
   const [error, setError] = useState<string | null>(null);
 
 
-  const [stats, setStats] = useState<any>({});
+  interface Stats {
+    total: number;
+    alive: number;
+    dead: number;
+    unknown: number;
+  }
+
+  const [stats, setStats] = useState<Stats>({
+    total: 0,
+    alive: 0,
+    dead: 0,
+    unknown: 0,
+  });
 
   useEffect(() => {
     fetchCharacters();

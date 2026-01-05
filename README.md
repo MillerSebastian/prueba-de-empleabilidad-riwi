@@ -1,156 +1,74 @@
 # 🧪 Prueba Técnica – Evaluación de Empleabilidad  
+
 **Stack:** TypeScript + Next.js 15  
 **API:** Rick and Morty (https://rickandmortyapi.com)  
-**Modalidad:** Individual  
-**Duración sugerida:** 6 a 8 horas  
 
 ---
 
-## 📌 Contexto
+## 📝 Reporte de Cambios y Refactorización
 
-Has sido incorporado/a a un equipo de desarrollo que mantiene una aplicación web construida con **Next.js 15 y TypeScript**.  
-La aplicación consume datos públicos de la **API de Rick and Morty** para mostrar información de personajes.
+He completado la refactorización del proyecto, abordando los problemas de lógica, tipado y arquitectura. A continuación, detallo los cambios realizados y las decisiones técnicas tomadas.
 
-El proyecto **funciona de forma parcial**, pero presenta múltiples problemas reales que suelen encontrarse en proyectos existentes:
+### 1️⃣ Limpieza y Estructura
+- **Vistas Eliminadas**: Se eliminaron las carpetas y archivos innecesarios (`src/app/home`, `src/app/login`, `src/app/register`) para simplificar el proyecto.
+- **Componentes Consolidados**: Se eliminó la carpeta duplicada `src/components`, centralizando todos los componentes reutilizables en `src/app/components`.
+- **Archivos Sin Uso**: Se eliminaron archivos muertos como `Sidebar.tsx`, `Avatar.tsx` y `helpers.ts` que no se utilizaban en ninguna parte.
 
-- Errores de lógica
-- Tipado deficiente o inexistente
-- Mala organización de carpetas
-- Mezcla de responsabilidades
-- Uso incorrecto de datos de la API
-- Falta de manejo de estados (loading / error)
+### 2️⃣ Arquitectura de Componentes
+- **Dashboard como Principal**: `src/app/dashboard/page.tsx` es ahora el núcleo de la aplicación, manejando el estado y la renderización.
+- **DataCard**: Se creó el componente `DataCard` para mostrar estadísticas dinámicas, recibiendo props tipadas y usando Tailwind CSS.
+- **Filters**: Se extrajo la lógica de búsqueda y filtrado al componente `Filters`, mejorando la modularidad y legibilidad del Dashboard.
+- **Card**: Se refactorizó el componente `Card` para usar Tailwind CSS y aceptar props de `status` y `species`.
 
-Este ejercicio **NO consiste en crear una app desde cero**, sino en **analizar, corregir y mejorar código existente**, tal como ocurre en un entorno laboral real.
+### 3️⃣ Consumo de API y Tipado
+- **Servicio Centralizado**: Se refactorizó `src/services/api.ts` para ser la única fuente de datos.
+- **Tipado Fuerte**: 
+  - La función `getCharacters` retorna `Promise<Character[]>`.
+  - Se eliminó el uso de `any` en todo el proyecto, incluyendo el estado `stats` del Dashboard, definiendo interfaces claras (`Stats`, `Character`).
 
----
-
-## 🎯 Objetivo del Ejercicio
-
-Evaluar tu capacidad para:
-
-- Leer y comprender código ajeno
-- Identificar errores reales
-- Tomar decisiones técnicas justificadas
-- Refactorizar con criterio profesional
-- Usar TypeScript correctamente
-- Organizar un proyecto Next.js de forma mantenible
+### 4️⃣ Estilos
+- **Tailwind CSS**: Se migró gran parte de los estilos (especialmente en los componentes nuevos) a Tailwind CSS para un diseño más moderno y mantenible.
 
 ---
 
-## 🛠️ Tu Tarea
+## 🚀 Cómo Ejecutar el Proyecto
 
-Debes trabajar sobre este repositorio y:
+1.  **Instalar dependencias**:
+    ```bash
+    npm install
+    ```
 
-### 1️⃣ Análisis
-- Revisar el proyecto existente
-- Identificar problemas de:
-  - Lógica
-  - Tipado
-  - Arquitectura
-  - Buenas prácticas
+2.  **Correr el servidor de desarrollo**:
+    ```bash
+    npm run dev
+    ```
 
-### 2️⃣ Corrección y Refactorización
-- Corregir errores de ejecución y renderizado
-- Refactorizar el código para mejorar:
-  - Legibilidad
-  - Mantenibilidad
-  - Separación de responsabilidades
-
-### 3️⃣ TypeScript
-- Eliminar el uso innecesario de `any`
-- Definir interfaces o tipos para:
-  - Respuestas de la API
-  - Props de componentes
-  - Funciones y helpers
-- Garantizar que el proyecto compile **sin errores de TypeScript**
-
-### 4️⃣ Consumo de API
-- Consumir la API de Rick and Morty de forma correcta
-- Centralizar el consumo en un servicio
-- Manejar adecuadamente:
-  - Estados de carga
-  - Errores
-  - Datos vacíos
+3.  **Abrir en el navegador**:
+    Visita [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 🌐 Alcance Funcional Mínimo
+## 💡 Decisiones Técnicas
 
-La aplicación debe, como mínimo:
-
-- Mostrar una lista de personajes
-- Renderizar por personaje:
-  - Nombre
-  - Imagen
-  - Especie
-  - Estado
-- Funcionar sin errores de consola
-- Compilar correctamente con TypeScript
-
-> 🔹 La navegación a detalle de personaje es **opcional**, pero será valorada positivamente.
+- **Uso de Props vs Context**: Dado el tamaño pequeño de la aplicación, decidí pasar el estado a través de props (`Filters`, `DataCard`) en lugar de implementar un Context global, manteniendo la simplicidad.
+- **Componentes Controlados**: Los componentes de filtro y búsqueda son controlados por el estado del padre (`DashboardPage`), asegurando una única fuente de verdad.
+- **Tipado Estricto**: Decidí invertir tiempo en definir interfaces para `Stats` y `FiltersProps` para cumplir estrictamente con el requisito de no usar `any` y garantizar la seguridad de tipos.
 
 ---
 
-## 📂 Reglas Importantes
+## 🔮 Mejoras Futuras (Si tuviera más tiempo)
 
-### 🚫 NO está permitido
-- Reescribir el proyecto desde cero
-- Eliminar funcionalidades existentes sin justificación
-- Ignorar TypeScript o desactivar validaciones
-- Dejar errores o warnings de compilación
-- Copiar soluciones externas sin comprenderlas
-
-### ✅ SÍ está permitido
-- Reorganizar carpetas
-- Crear nuevos archivos (services, types, components, etc.)
-- Mejorar la estructura del proyecto
-- Agregar manejo de errores y estados
-- Tomar decisiones técnicas propias (siempre que estén justificadas)
+1.  **Migración Completa a Tailwind**: El `DashboardPage` aún conserva algunas clases de Bootstrap (`row`, `col-md`). Completaría la migración total a Tailwind grid/flex.
+2.  **Paginación**: La API de Rick and Morty soporta paginación. Implementaría botones de "Siguiente" y "Anterior" para navegar por los resultados.
+3.  **Tests Unitarios**: Agregaría tests con Jest o Vitest para asegurar que la lógica de filtrado y cálculo de estadísticas no se rompa en el futuro.
+4.  **Manejo de Errores UI**: Mejoraría la visualización de errores con componentes de alerta más amigables.
 
 ---
 
-## 📦 Entregables
+## ⚠️ Dificultades Enfrentadas
 
-Debes entregar:
-
-### 1️⃣ Código
-- Repositorio con el proyecto corregido y refactorizado
-- El proyecto debe:
-  - Ejecutar correctamente
-  - Compilar sin errores
-  - Mantener una estructura clara
-
-### 2️⃣ README (obligatorio)
-Agrega o completa este README con una sección donde expliques:
-
-- Principales problemas encontrados
-- Decisiones técnicas tomadas
-- Qué mejorarías si tuvieras más tiempo
-- Dificultades enfrentadas (si las hubo)
+- **Tipado de API**: La respuesta inicial de la API no estaba clara en el código original, lo que provocaba errores de renderizado. Fue necesario inspeccionar la respuesta real y ajustar los tipos.
+- **Mezcla de Estilos**: Lidiar con una mezcla de Bootstrap y estilos inline/custom dificultó un poco la limpieza visual inicial, optando por una migración incremental a Tailwind.
 
 ---
-
-## 🧠 Criterios de Evaluación
-
-Serás evaluado/a en aspectos como:
-
-- Comprensión del código existente
-- Uso correcto de TypeScript
-- Arquitectura del proyecto
-- Manejo de lógica y estados
-- Calidad y claridad del código
-- Mentalidad profesional y comunicación técnica
-
-> ⚠️ No se evalúa “qué tan bonito se ve”, sino **qué tan mantenible y profesional es el código**.
-
----
-
-## 💬 Nota Final
-
-Este ejercicio simula una situación real de trabajo.  
-No se espera perfección, sino **criterio, claridad y capacidad de mejora**.
-
-Piensa siempre:
-> *“¿Cómo dejaría este proyecto para que otro desarrollador pueda continuarlo sin problemas?”*
-
-Éxitos 🚀
+**Entregado por:** [Sebastian Rodelo]
