@@ -1,66 +1,66 @@
 import React from "react";
-import styled from "styled-components";
 
 interface CardProps {
   title: string;
   description?: string;
   imageUrl?: string;
+  status?: string;
+  species?: string;
   onClick?: () => void;
 }
-
-const CardContainer = styled.div`
-  width: 300px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  background-color: #ffffff;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
-  }
-`;
-
-const CardImage = styled.img`
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-`;
-
-const CardContent = styled.div`
-  padding: 16px;
-`;
-
-const CardTitle = styled.h3`
-  margin: 0 0 8px 0;
-  font-size: 1.2rem;
-  color: #333;
-`;
-
-const CardDescription = styled.p`
-  margin: 0;
-  font-size: 0.95rem;
-  color: #666;
-  line-height: 1.4;
-`;
 
 export const Card: React.FC<CardProps> = ({
   title,
   description,
   imageUrl,
+  status,
+  species,
   onClick,
 }) => {
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "Alive":
+        return "bg-green-500";
+      case "Dead":
+        return "bg-red-500";
+      default:
+        return "bg-gray-500";
+    }
+  };
+
   return (
-    <CardContainer onClick={onClick}>
-      {imageUrl && <CardImage src={imageUrl} alt={title} />}
-      <CardContent>
-        <CardTitle>{title}</CardTitle>
-        {description && (
-          <CardDescription>{description}</CardDescription>
+    <div
+      onClick={onClick}
+      className="w-[300px] rounded-xl shadow-lg bg-white overflow-hidden cursor-pointer transition-transform duration-200 ease-in-out hover:-translate-y-1 hover:shadow-xl"
+    >
+      {imageUrl && (
+        <img src={imageUrl} alt={title} className="w-full h-40 object-cover" />
+      )}
+      <div className="p-4">
+        <h3 className="m-0 mb-2 text-xl font-bold text-gray-800">{title}</h3>
+
+        {status && (
+          <div className="mb-2">
+            <span
+              className={`inline-block px-2 py-1 text-xs font-semibold text-white rounded-full ${getStatusColor(
+                status
+              )}`}
+            >
+              {status}
+            </span>
+          </div>
         )}
-      </CardContent>
-    </CardContainer>
+
+        {species && (
+          <p className="text-sm text-gray-500 mb-2">Species: {species}</p>
+        )}
+
+        {description && (
+          <p className="m-0 text-sm text-gray-600 leading-snug">
+            {description}
+          </p>
+        )}
+      </div>
+    </div>
   );
 };
